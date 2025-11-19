@@ -1,0 +1,72 @@
+# Quiz-using-HTML-JavaScript-
+Abstract: A simple web quiz built with HTML and JavaScript that shows questions, checks answers, and displays the final score.
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Simple Quiz</h2>
+
+<p id="question"></p>
+
+<button onclick="check(0)" id="btn0"></button><br><br>
+<button onclick="check(1)" id="btn1"></button><br><br>
+<button onclick="check(2)" id="btn2"></button><br><br>
+
+<p id="result"></p>
+
+<script>
+// Quiz Questions
+let questions = [
+    {
+        q: "1. HTML stands for?",
+        options: ["Hyper Text Markup Language", "High Text Machine Language", "Home Tool Markup Language"],
+        correct: 0
+    },
+    {
+        q: "2. CSS is used for?",
+        options: ["Styling Web Pages", "Creating Databases", "Making Videos"],
+        correct: 0
+    },
+    {
+        q: "3. Which runs in a browser?",
+        options: ["Python", "JavaScript", "C++"],
+        correct: 1
+    }
+];
+
+let index = 0;
+let score = 0;
+
+// Load question
+function load() {
+    document.getElementById("question").innerHTML = questions[index].q;
+    document.getElementById("btn0").innerHTML = questions[index].options[0];
+    document.getElementById("btn1").innerHTML = questions[index].options[1];
+    document.getElementById("btn2").innerHTML = questions[index].options[2];
+}
+load();
+
+// Check answer
+function check(ans) {
+    if (ans === questions[index].correct) {
+        score++;
+    }
+
+    index++;
+
+    if (index < questions.length) {
+        load();
+    } else {
+        document.getElementById("question").innerHTML = "Quiz Completed!";
+        document.getElementById("btn0").style.display = "none";
+        document.getElementById("btn1").style.display = "none";
+        document.getElementById("btn2").style.display = "none";
+
+        document.getElementById("result").innerHTML =
+            "Your Score: " + score + " / " + questions.length;
+    }
+}
+</script>
+
+</body>
+</html>
